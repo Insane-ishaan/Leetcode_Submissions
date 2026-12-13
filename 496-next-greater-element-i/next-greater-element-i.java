@@ -1,29 +1,29 @@
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
-        int n = nums1.length;
+        Map<Integer, Integer> mp = new HashMap<>();
         Stack<Integer> st = new Stack<>();
-        HashMap<Integer, Integer> mp = new HashMap<>();
-        int result[] = new int[n];
-
-        for (int i = nums2.length - 1; i >= 0; i--) {
-            while (!st.isEmpty() && st.peek() <= nums2[i]) {
+        st.push(nums2.length - 1);
+        mp.put(nums2[nums2.length - 1], -1);
+        int i = nums2.length - 2;
+        while (i >= 0) {
+            while (!st.isEmpty() && nums2[i] > nums2[st.peek()]) {
                 st.pop();
             }
 
-            int nge = st.isEmpty() ? -1 : st.peek();
-            mp.put(nums2[i], nge);
-
-            st.push(nums2[i]);
-        }
-
-        int idx = 0;
-        for (int num : nums1) {
-            if (mp.containsKey(num)) {
-                result[idx] = mp.get(num);
+            if (st.isEmpty()) {
+                mp.put(nums2[i], -1);
+            } else {
+                mp.put(nums2[i], nums2[st.peek()]);
             }
-            idx++;
+            st.push(i);
+            i--;
         }
 
-        return result;
+        int[] ans = new int[nums1.length];
+        for (i = 0; i < nums1.length; i++) {
+            ans[i] = mp.get(nums1[i]);
+        }
+
+        return ans;
     }
 }
