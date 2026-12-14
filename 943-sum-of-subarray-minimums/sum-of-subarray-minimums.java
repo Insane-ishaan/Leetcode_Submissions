@@ -1,53 +1,63 @@
 class Solution {
-    private int[] getNSL(int arr[]) {
+    private int[] NSL(int[] arr) {
         Stack<Integer> st = new Stack<>();
-        int n = arr.length;
-        int nse[] = new int[n];
+        int nsl[] = new int[arr.length];
+        nsl[0] = -1;
+        st.push(0);
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 1; i < arr.length; i++) {
             while (!st.isEmpty() && arr[st.peek()] >= arr[i]) {
                 st.pop();
             }
 
-            nse[i] = st.isEmpty() ? -1 : st.peek();
+            if (st.isEmpty()) {
+                nsl[i] = -1;
+            } else {
+                nsl[i] = st.peek();
+            }
             st.push(i);
         }
 
-        return nse;
+        return nsl;
     }
 
-    private int[] getNSR(int arr[]) {
+    private int[] NSR(int[] arr) {
         Stack<Integer> st = new Stack<>();
-        int n = arr.length;
-        int nse[] = new int[n];
+        int len = arr.length;
+        int nsr[] = new int[len];
+        nsr[len - 1] = len;
+        st.push(len - 1);
 
-        for (int i = n - 1; i >= 0; i--) {
+        for (int i = len - 2; i >= 0; i--) {
             while (!st.isEmpty() && arr[st.peek()] > arr[i]) {
                 st.pop();
             }
 
-            nse[i] = st.isEmpty() ? n : st.peek();
+            if (st.isEmpty()) {
+                nsr[i] = len;
+            } else {
+                nsr[i] = st.peek();
+            }
             st.push(i);
         }
 
-        return nse;
+        return nsr;
     }
 
     public int sumSubarrayMins(int[] arr) {
+        int nsl[] = NSL(arr);
+        int nsr[] = NSR(arr);
+        long ans = 0;
         int MOD = 1000000007;
-        int NSL[] = getNSL(arr);
-        int NSR[] = getNSR(arr);
 
-        long result = 0;
         for (int i = 0; i < arr.length; i++) {
-            long l = i - NSL[i];
-            long r = NSR[i] - i;
-
-            long totalWays = l * r;
-            long minNumCount = (totalWays * arr[i]);
-            result = (result + minNumCount) % MOD;
+            long left = i - nsl[i];
+            long right = nsr[i] - i;
+            long totalWays = left * right;
+            long minCount = totalWays * arr[i];
+            ans = (ans + minCount) % MOD;
         }
 
-        return (int) result;
+        return (int) ans;
     }
 }
