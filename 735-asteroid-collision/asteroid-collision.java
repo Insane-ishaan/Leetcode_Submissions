@@ -21,11 +21,10 @@ class Solution {
             }
         }
 
-        Collections.reverse(st);
         int ans[] = new int[st.size()];
-        int i = 0;
+        int i = st.size() - 1;
         while (!st.isEmpty()) {
-            ans[i++] = st.pop();
+            ans[i--] = st.pop();
         }
 
         return ans;
