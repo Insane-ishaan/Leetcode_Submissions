@@ -1,37 +1,38 @@
 class Solution {
     public String removeKdigits(String num, int k) {
-        int n = num.length();
-        if (n == k) {
+        if (num.length() == k) {
             return "0";
         }
 
         Stack<Character> st = new Stack<>();
-        int i = 0;
-        while (i < n) {
-            while (!st.isEmpty() && k > 0 && (num.charAt(i) - 'a') < (st.peek() - 'a')) {
-                k--;
+
+        for (char n : num.toCharArray()) {
+            while (!st.isEmpty() && k > 0 && st.peek() > n) {
                 st.pop();
+                k--;
             }
 
-            st.push(num.charAt(i));
-            i++;
+            st.push(n);
         }
-        
+
         while (k > 0) {
             st.pop();
             k--;
         }
 
-        StringBuilder result = new StringBuilder("");
+        StringBuilder str = new StringBuilder("");
         while (!st.isEmpty()) {
-            result.append(st.pop());
+            str.insert(0, st.pop());
         }
 
-        result.reverse();
-        while (result.length() > 1 && result.charAt(0) == '0') {
-            result.deleteCharAt(0);
+        while (str.length() > 0 && str.charAt(0) == '0') {
+            str.deleteCharAt(0);
         }
 
-        return result.toString();
+        if (str.length() == 0) {
+            return "0";
+        }
+
+        return str.toString();
     }
 }
