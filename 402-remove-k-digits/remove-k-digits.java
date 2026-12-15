@@ -6,21 +6,21 @@ class Solution {
 
         Stack<Character> st = new Stack<>();
 
-        for (char n : num.toCharArray()) {
-            while (!st.isEmpty() && k > 0 && st.peek() > n) {
+        for (char ch : num.toCharArray()) {
+            while (!st.isEmpty() && k > 0 && ch < st.peek()) {
                 st.pop();
                 k--;
             }
 
-            st.push(n);
+            st.push(ch);
         }
 
-        while (k > 0) {
+        while (!st.isEmpty() && k > 0) {
             st.pop();
             k--;
         }
 
-        StringBuilder str = new StringBuilder("");
+        StringBuilder str = new StringBuilder();
         while (!st.isEmpty()) {
             str.insert(0, st.pop());
         }
@@ -29,7 +29,7 @@ class Solution {
             str.deleteCharAt(0);
         }
 
-        if (str.length() == 0) {
+        if(str.length() == 0){
             return "0";
         }
 
