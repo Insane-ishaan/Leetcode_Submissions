@@ -4,20 +4,28 @@ class MyStack {
 
     public MyStack() {
         q1 = new LinkedList<>();
+        q2 = new LinkedList<>();
     }
 
     public void push(int x) {
         if (q1.isEmpty()) {
             q1.offer(x);
         } else {
-            q1.add(x);
-            for (int i = 0; i < q1.size() - 1; i++) {
-                q1.offer(q1.poll());
+            while (!q1.isEmpty()) {
+                q2.offer(q1.poll());
+            }
+
+            q1.offer(x);
+            while (!q2.isEmpty()) {
+                q1.offer(q2.poll());
             }
         }
     }
 
     public int pop() {
+        if (empty())
+            return -1;
+
         return q1.poll();
     }
 
@@ -26,7 +34,9 @@ class MyStack {
     }
 
     public boolean empty() {
-        return q1.isEmpty();
+        if (q1.isEmpty())
+            return true;
+        return false;
     }
 }
 
