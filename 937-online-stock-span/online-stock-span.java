@@ -1,14 +1,14 @@
-class Pair {
-    int value;
-    int freq;
-
-    public Pair(int value, int freq) {
-        this.value = value;
-        this.freq = freq;
-    }
-}
-
 class StockSpanner {
+    class Pair {
+        int p;
+        int d;
+
+        public Pair(int p, int d) {
+            this.p = p;
+            this.d = d;
+        }
+    }
+
     Stack<Pair> st;
 
     public StockSpanner() {
@@ -17,13 +17,13 @@ class StockSpanner {
 
     public int next(int price) {
         int span = 1;
-        while (!st.isEmpty() && st.peek().value <= price) {
-            span += st.peek().freq;
+        while (!st.isEmpty() && st.peek().p <= price) {
+            span += st.peek().d;
             st.pop();
         }
-        st.push(new Pair(price, span));
 
-        return st.peek().freq;
+        st.push(new Pair(price, span));
+        return st.peek().d;
     }
 }
 
