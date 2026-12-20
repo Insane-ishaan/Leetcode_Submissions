@@ -1,33 +1,51 @@
 class LRUCache {
-    LinkedHashMap<Integer, Integer> mp;
+    class Pair {
+        int k;
+        int v;
+
+        public Pair(int k, int v) {
+            this.k = k;
+            this.v = v;
+        }
+    }
+
+    List<Pair> ls;
     int C;
 
     public LRUCache(int capacity) {
-        mp = new LinkedHashMap<>();
+        ls = new ArrayList<>();
         C = capacity;
     }
 
     public int get(int key) {
-        if (!mp.containsKey(key)) {
-            return -1;
+        for (int i = ls.size() - 1; i >= 0; i--) {
+            Pair p = ls.get(i);
+            if (p.k == key) {
+                Pair newPrtry = ls.remove(i);
+                ls.add(newPrtry);
+                return newPrtry.v;
+            }
         }
 
-        int value = mp.get(key);
-        mp.remove(key);
-        mp.put(key, value);
-        return mp.get(key);
+        return -1;
     }
 
     public void put(int key, int value) {
-        if(mp.containsKey(key)){
-            mp.remove(key);
+        for (int i = ls.size() - 1; i >= 0; i--) {
+            Pair p = ls.get(i);
+            if (p.k == key) {
+                ls.remove(i);
+                ls.add(new Pair(key, value));
+                return;
+            }
         }
-        
-        if (mp.size() >= C) {
-            int k = mp.keySet().iterator().next();
-            mp.remove(k);
+
+        if (C == ls.size()) {
+            ls.remove(0);
+            ls.add(new Pair(key, value));
+        } else {
+            ls.add(new Pair(key, value));
         }
-        mp.put(key, value);
     }
 }
 
