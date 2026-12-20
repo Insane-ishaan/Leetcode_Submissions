@@ -40,6 +40,12 @@ class LRUCache {
     }
 
     private void addNode(Node node) {
+        if (itr == null) {
+            dummy.next = node;
+            node.prev = dummy;
+            itr = node;
+            return;
+        }
         node.prev = itr;
         itr.next = node;
         node.next = null;
@@ -60,14 +66,11 @@ class LRUCache {
     }
 
     public void put(int key, int value) {
+        Node newNode = new Node(key, value);
         if (dummy.next == null) {
-            Node newNode = new Node(key, value);
-            dummy.next = newNode;
-            newNode.prev = dummy;
-            itr = newNode;
+            addNode(newNode);
             mp.put(key, newNode);
         } else {
-            Node newNode = new Node(key, value);
             if (mp.containsKey(key)) {
                 removeNode(mp.get(key));
             } else if (C == mp.size()) {
