@@ -1,51 +1,85 @@
 class LRUCache {
-    class Pair {
-        int k;
-        int v;
+    class Node {
+        Node prev;
+        int key;
+        int val;
+        Node next;
 
-        public Pair(int k, int v) {
-            this.k = k;
-            this.v = v;
+        public Node(int key, int val) {
+            this.prev = null;
+            this.key = key;
+            this.val = val;
+            this.next = null;
         }
     }
 
-    List<Pair> ls;
-    int C;
+    private HashMap<Integer, Node> mp;
+    private int C;
+    private Node dummy;
+    private Node itr;
 
     public LRUCache(int capacity) {
-        ls = new ArrayList<>();
+        dummy = new Node(-1, -1);
+        itr = dummy.next;
+        mp = new HashMap<>();
         C = capacity;
     }
 
     public int get(int key) {
-        for (int i = ls.size() - 1; i >= 0; i--) {
-            Pair p = ls.get(i);
-            if (p.k == key) {
-                Pair newPrtry = ls.remove(i);
-                ls.add(newPrtry);
-                return newPrtry.v;
+        if (mp.containsKey(key)) {
+            Node MRUToBe = mp.get(key);
+            if (MRUToBe == itr) {
+                return MRUToBe.val;
             }
+            removeNode(MRUToBe);
+            addNode(MRUToBe);
+            return MRUToBe.val;
         }
 
         return -1;
     }
 
-    public void put(int key, int value) {
-        for (int i = ls.size() - 1; i >= 0; i--) {
-            Pair p = ls.get(i);
-            if (p.k == key) {
-                ls.remove(i);
-                ls.add(new Pair(key, value));
-                return;
-            }
+    private void addNode(Node node) {
+        node.prev = itr;
+        itr.next = node;
+        node.next = null;
+        itr = node;
+        mp.put(node.key, node);
+    }
+
+    private void removeNode(Node node) {
+        node.prev.next = node.next;
+
+        if (node.next != null) {
+            node.next.prev = node.prev;
+        } else {
+            itr = node.prev;
         }
 
-        if (C == ls.size()) {
-            ls.remove(0);
-            ls.add(new Pair(key, value));
+        mp.remove(node.key);
+    }
+
+    public void put(int key, int value) {
+        if (dummy.next == null) {
+            Node newNode = new Node(key, value);
+            dummy.next = newNode;
+            newNode.prev = dummy;
+            itr = newNode;
+            mp.put(key, newNode);
         } else {
-            ls.add(new Pair(key, value));
+            Node newNode = new Node(key, value);
+            if (mp.containsKey(key)) {
+                removeNode(mp.get(key));
+            } else if (C == mp.size()) {
+                removeNode(dummy.next);
+            }
+
+            itr.next = newNode;
+            newNode.prev = itr;
+            itr = newNode;
+            mp.put(key, newNode);
         }
+
     }
 }
 
