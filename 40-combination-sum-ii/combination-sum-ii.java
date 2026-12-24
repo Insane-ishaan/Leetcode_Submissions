@@ -1,33 +1,32 @@
 class Solution {
-    List<List<Integer>> ans;
+    private List<List<Integer>> ans;
 
-    private void helper(int[] candidates, int target, int len, List<Integer> list, int start) {
-         if (target == 0) {
+    private void helper(int[] c, List<Integer> list, int len, int t, int idx) {
+        if (t == 0) {
             ans.add(new ArrayList<>(list));
             return;
         }
-        
-        if (target < 0 || start >= len) {
+
+        if (idx >= len || t < 0) {
             return;
         }
 
-        list.add(candidates[start]);
-        helper(candidates, target - candidates[start], len, list, start + 1);
-        list.remove(list.size() - 1);
+        for (int i = idx; i < len; i++) {
+            if (i > idx && c[i] == c[i - 1]) {
+                continue;
+            }
 
-        int next = start + 1;
-        while (next < len && candidates[start] == candidates[next]) {
-            next++;
+            list.add(c[i]);
+            helper(c, list, len, t - c[i], i + 1);
+            list.remove(list.size() - 1);
         }
-
-        helper(candidates, target, len, list, next);
     }
 
-    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+    public List<List<Integer>> combinationSum2(int[] c, int t) {
+        int len = c.length;
         ans = new ArrayList<>();
-        Arrays.sort(candidates);
-
-        helper(candidates, target, candidates.length, new ArrayList<>(), 0);
+        Arrays.sort(c);
+        helper(c, new ArrayList<>(), len, t, 0);
         return ans;
     }
 }
