@@ -12,10 +12,6 @@ class Solution {
         }
 
         for (int i = idx; i <= 9; i++) {
-            if (list.size() > 0 && list.get(list.size() - 1) == i) {
-                continue;
-            }
-
             list.add(i);
             helper(list, sum - i, len, size + 1, i + 1);
             list.remove(list.size() - 1);
