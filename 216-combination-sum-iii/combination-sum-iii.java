@@ -1,25 +1,30 @@
 class Solution {
     List<List<Integer>> ans;
 
-    private void helper(int size, int target, int start, int end, List<Integer> list) {
-        if (target == 0 && list.size() == size) {
+    private void helper(List<Integer> list, int sum, int len, int size, int idx) {
+        if (size == len && sum == 0) {
             ans.add(new ArrayList<>(list));
             return;
         }
 
-        if (target < 0 || start >= end) {
+        if (size > len || sum < 0) {
             return;
         }
 
-        list.add(start);
-        helper(size, target - start, start + 1, end, list);
-        list.remove(list.size() - 1);
-        helper(size, target, start + 1, end, list);
+        for (int i = idx; i <= 9; i++) {
+            if (list.size() > 0 && list.get(list.size() - 1) == i) {
+                continue;
+            }
+
+            list.add(i);
+            helper(list, sum - i, len, size + 1, i + 1);
+            list.remove(list.size() - 1);
+        }
     }
 
     public List<List<Integer>> combinationSum3(int k, int n) {
         ans = new ArrayList<>();
-        helper(k, n, 1, 10, new ArrayList<>());
+        helper(new ArrayList<>(), n, k, 0, 1);
         return ans;
     }
 }
