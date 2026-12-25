@@ -1,40 +1,48 @@
 class Solution {
-    private int dir[][] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+    private int dir[][] = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };
 
-    private boolean helper(char[][] board, String word, int m, int n, int idx) {
-        if (m < 0 || n < 0 || m >= board.length || n >= board[0].length || board[m][n] == '$'
-                || board[m][n] != word.charAt(idx)) {
-            return false;
-        }
+    private boolean isValid(int n, int m, int newR, int newC) {
+        return newR >= 0 && newC >= 0 && newR < n && newC < m;
+    }
 
-        if (idx == word.length() - 1) {
+    private boolean helper(char[][] board, int n, int m, int i, int j, int idx, String w) {
+        if (idx >= w.length()) {
             return true;
         }
 
-        char temp = board[m][n];
-        board[m][n] = '$';
+        if (board[i][j] == '$') {
+            return false;
+        }
 
-        for (int i = 0; i < 4; i++) {
-            int newR = m + dir[i][0];
-            int newC = n + dir[i][1];
+        char wd = board[i][j];
+        board[i][j] = '$';
 
-            if (helper(board, word, newR, newC, idx + 1)) {
-                return true;
+        for (int d = 0; d < 4; d++) {
+            int newR = i + dir[d][0];
+            int newC = j + dir[d][1];
+
+            if (isValid(n, m, newR, newC) && board[newR][newC] == w.charAt(idx)) {
+                if (helper(board, n, m, newR, newC, idx + 1, w)) {
+                    return true;
+                }
             }
         }
 
-        board[m][n] = temp;
+        board[i][j] = wd;
+
         return false;
     }
 
     public boolean exist(char[][] board, String word) {
-        int m = board.length;
-        int n = board[0].length;
+        int n = board.length;
+        int m = board[0].length;
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (board[i][j] == word.charAt(0) && helper(board, word, i, j, 0)) {
-                    return true;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (word.charAt(0) == board[i][j]) {
+                    if (helper(board, n, m, i, j, 1, word)) {
+                        return true;
+                    }
                 }
             }
         }
