@@ -17,19 +17,28 @@ class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         if (root == null)
             return new ArrayList<>();
-            
+
         Queue<TreeNode> q = new LinkedList<>();
         List<List<Integer>> ans = new ArrayList<>();
-        List<Integer> currLevel;
+        List<Integer> currLevel = new ArrayList<>();
 
         q.offer(root);
+        q.offer(null);
 
         while (!q.isEmpty()) {
-            int size = q.size();
-            currLevel = new ArrayList<>();
+            TreeNode currNode = q.poll();
 
-            for (int i = 0; i < size; i++) {
-                TreeNode currNode = q.poll();
+            if (currNode == null) {
+                ans.add(currLevel);
+                currLevel = new ArrayList<>();
+
+                if (q.isEmpty()) {
+                    break;
+                } else {
+                    q.offer(null);
+                }
+
+            } else {
                 currLevel.add(currNode.val);
 
                 if (currNode.left != null) {
@@ -40,7 +49,6 @@ class Solution {
                     q.offer(currNode.right);
                 }
             }
-            ans.add(currLevel);
         }
 
         return ans;
