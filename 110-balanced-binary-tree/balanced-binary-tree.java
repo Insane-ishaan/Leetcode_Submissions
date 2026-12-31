@@ -14,12 +14,13 @@
  * }
  */
 class Solution {
-    private int height(TreeNode root) {
-        if (root == null)
+    private int helper(TreeNode root) {
+        if (root == null) {
             return 0;
+        }
 
-        int left = height(root.left);
-        int right = height(root.right);
+        int left = helper(root.left);
+        int right = helper(root.right);
 
         if (left == -1 || right == -1) {
             return -1;
@@ -33,8 +34,10 @@ class Solution {
     }
 
     public boolean isBalanced(TreeNode root) {
-        if (root == null)
+        if(root == null || (root.left == null && root.right == null)){
             return true;
-        return height(root) != -1;
+        }
+
+        return helper(root) != -1 ? true : false;
     }
 }
