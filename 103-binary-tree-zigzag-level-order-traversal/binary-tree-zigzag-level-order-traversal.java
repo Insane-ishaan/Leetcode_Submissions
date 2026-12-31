@@ -18,6 +18,7 @@ class Solution {
 
     private void helper(TreeNode root) {
         Queue<TreeNode> q = new ArrayDeque<>();
+        boolean isEven = true;
         List<Integer> ls;
         q.offer(root);
 
@@ -27,7 +28,11 @@ class Solution {
 
             for (int i = 0; i < size; i++) {
                 TreeNode currNode = q.poll();
-                ls.add(currNode.val);
+                if (isEven) {
+                    ls.add(currNode.val);
+                } else {
+                    ls.add(0, currNode.val);
+                }
                 if (currNode.left != null) {
                     q.offer(currNode.left);
                 }
@@ -35,20 +40,19 @@ class Solution {
                 if (currNode.right != null) {
                     q.offer(currNode.right);
                 }
+
             }
+
             ans.add(ls);
+            isEven = !isEven;
         }
     }
 
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
-        if(root == null) return new ArrayList<>();
+        if (root == null)
+            return new ArrayList<>();
         ans = new ArrayList<>();
         helper(root);
-
-        for (int i = 1; i < ans.size(); i += 2) {
-            List<Integer> list = ans.get(i);
-            Collections.reverse(list);
-        }
 
         return ans;
     }
