@@ -14,54 +14,33 @@
  * }
  */
 class Solution {
-    private class Info {
-        TreeNode node;
-        int hd;
-
-        public Info(TreeNode node, int hd) {
-            this.node = node;
-            this.hd = hd;
-        }
-    }
-
     private List<Integer> ans;
 
     private void buildBfs(TreeNode root) {
         if (root == null)
             return;
 
-        Queue<Info> q = new LinkedList<>();
-        Map<Integer, Integer> mp = new HashMap<>();
-
-        q.offer(new Info(root,0));
-        mp.put(q.peek().hd, q.peek().node.val);
-
-        int min = 0, max = 0;
+        Queue<TreeNode> q = new LinkedList<>();
+        q.offer(root);
 
         while (!q.isEmpty()) {
             int size = q.size();
 
             for (int i = 0; i < size; i++) {
-                Info curr = q.poll();
+                TreeNode curr = q.poll();
 
-                if (!mp.containsKey(curr.hd)) {
-                    mp.put(curr.hd, curr.node.val);
+                if (i == 0) {
+                    ans.add(curr.val);
                 }
 
-                if (curr.node.right != null) {
-                    q.offer(new Info(curr.node.right, curr.hd + 1));
-                    max = Math.max(max, curr.hd + 1);
+                if (curr.right != null) {
+                    q.offer(curr.right);
                 }
 
-                if (curr.node.left != null) {
-                    q.offer(new Info(curr.node.left, curr.hd + 1));
-                    max = Math.max(max, curr.hd + 1);
+                if (curr.left != null) {
+                    q.offer(curr.left);
                 }
             }
-        }
-
-        for (int i = min; i <= max; i++) {
-            ans.add(mp.get(i));
         }
     }
 
